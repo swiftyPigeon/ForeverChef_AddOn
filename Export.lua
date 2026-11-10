@@ -2,7 +2,7 @@ local ADDON_NAME, FC = ...
 
 -- /fchef export: a plain-text block of what was found in game that the built-in
 -- data does not already confirm, for players to paste into a GitHub issue or
--- Discord. ForeverChef-tools/build_sources_csv.py --observed reads it back.
+-- Discord. tools/build_sources_csv.py --observed reads it back.
 -- Everything comes from the log SourceRecorder.lua keeps while you play; only
 -- these are written (no character names):
 --   Forever Chef <version> export | format 4 | faction | interface <n> | player <id>

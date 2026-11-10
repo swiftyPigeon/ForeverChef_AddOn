@@ -4,7 +4,7 @@ local ADDON_NAME, FC = ...
 -- the minimap's range are a light blue arrow on its edge, pointing their way.
 local PIN_SIZE = 16
 local ARROW_SIZE = 11
-local ARROW = "Interface\\AddOns\\ForeverChef\\Media\\WaypointArrow.blp"
+local ARROW = "Interface\\AddOns\\ForeverChef\\media\\WaypointArrow.blp"
 local UPDATE_SECONDS = 0.1
 
 -- Minimap view diameter in yards for each zoom level (0-5), outdoors and indoors.

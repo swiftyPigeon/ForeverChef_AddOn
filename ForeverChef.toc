@@ -7,7 +7,7 @@
 ## Version: 0.8.0
 ## SavedVariables: ForeverChefDB
 ## SavedVariablesPerCharacter: ForeverChefCharDB
-## IconTexture: Interface\AddOns\ForeverChef\Media\ForeverChefIcon.blp
+## IconTexture: Interface\AddOns\ForeverChef\media\ForeverChefIcon.blp
 ## AddonCompartmentFunc: ForeverChef_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: ForeverChef_OnAddonCompartmentEnter
 ## AddonCompartmentFuncOnLeave: ForeverChef_OnAddonCompartmentLeave

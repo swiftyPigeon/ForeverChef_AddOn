@@ -1,7 +1,7 @@
 local ADDON_NAME, FC = ...
 
 -- Where each Cooking recipe is learned, per faction. Generated from
--- cooking_recipe_sources.csv by ForeverChef-tools/build_sources_lua.py; edit the CSV, not this file.
+-- cooking_recipe_sources.csv by tools/build_sources_lua.py; edit the CSV, not this file.
 --   [recipeSpellID] = { { type, faction = Alliance|Horde|Neutral|Both|"", who, zone, coords }, ... }
 --   who/zone/coords are "; "-separated lists, one entry per NPC; coords entries are "x,y",
 --   "x,y?" (only one source, shown as unconfirmed) or empty. Quests carry `giver`, the NPC

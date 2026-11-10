@@ -4,12 +4,12 @@ local ADDON_NAME, FC = ...
 -- and Addon Compartment entry, following Forever Profession Master's pattern.
 -- The minimap button, broker bars and the AddOns list show ICON; the window
 -- header and pop-ups use CreateBrandIcon (the CurseForge project logo).
--- The project logo on its dark tile, made from Resources/art/ForeverChef-logo-512.png
--- by ForeverChef-tools/make_logo_blp.py.
-local LOGO = "Interface\\AddOns\\ForeverChef\\Media\\ForeverChefLogo.blp"
+-- The project logo on its dark tile, made from art/export/ForeverChef-logo-512.png
+-- by tools/make_logo_blp.py.
+local LOGO = "Interface\\AddOns\\ForeverChef\\media\\ForeverChefLogo.blp"
 -- The addon's own artwork (a chef's hat on an infinity sign), drawn by
--- ForeverChef-tools/make_icons.py. BLP is WoW's native texture format.
-local ICON = "Interface\\AddOns\\ForeverChef\\Media\\ForeverChefIcon.blp"
+-- tools/make_icons.py. BLP is WoW's native texture format.
+local ICON = "Interface\\AddOns\\ForeverChef\\media\\ForeverChefIcon.blp"
 local MINIMAP_PADDING = 10
 
 FC.ICON = ICON

@@ -108,4 +108,4 @@ Forever Chef is not affiliated with Blizzard Entertainment or any of these sites
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE.txt)

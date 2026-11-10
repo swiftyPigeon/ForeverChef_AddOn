@@ -54,10 +54,10 @@ local function button(parent, text, width, onClick)
     return b
 end
 
--- A metallic gold button (Media/GoldButton.blp, drawn by ForeverChef-tools/
+-- A metallic gold button (media/GoldButton.blp, drawn by tools/
 -- make_gold_button.py) with black text, framed by a thin black line and a light
 -- blue one inside it; used for the header's Cooking ranks button.
-local GOLD_TEXTURE = "Interface\\AddOns\\ForeverChef\\Media\\GoldButton.blp"
+local GOLD_TEXTURE = "Interface\\AddOns\\ForeverChef\\media\\GoldButton.blp"
 local LIGHT_BLUE = { 0.50, 0.78, 1.00, 1 }
 local function goldButton(parent, text, width, onClick)
     local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
