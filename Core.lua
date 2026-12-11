@@ -92,7 +92,7 @@ function FC:HandleSlash(message)
         self:ShowToast("This is where Forever Chef pop-ups appear. Shift+drag the gold border to move it.")
     elseif command == "toast reset" then
         self:ResetToastPosition()
-        self:ShowToast("Pop-up moved back above action bar 1.")
+        self:ShowToast("Pop-up moved back to the top of the screen.")
     elseif command == "" then
         self:ToggleWindow()
     elseif command == "news" or command == "letter" then

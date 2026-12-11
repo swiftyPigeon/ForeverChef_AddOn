@@ -1,10 +1,12 @@
 local ADDON_NAME, FC = ...
 
 -- Small pop-up for "learned something" messages, shown instead of chat lines.
--- Starts just above action bar 1; Shift+drag its gold border to move it (saved
--- per character). Clicks on the middle pass through to the game world.
+-- Starts at the top centre of the screen; Shift+drag its gold border to move it (saved
+-- per character). Clicks on the middle pass through to the game world; a pop-up
+-- with an action (e.g. "Show") has one button, the only other part that takes the mouse.
 local WIDTH = 340
 local SHOW_SECONDS = 5
+local ACTION_SECONDS = 12            -- pop-ups with a button stay longer
 local FADE_SECONDS = 0.6
 local EDGE = 6                      -- grab area along the border, in pixels
 local GOLD = { 1.00, 0.82, 0.20, 1 }
@@ -18,13 +20,9 @@ local function settings()
     return FC.char.ui
 end
 
--- Action bar 1 is MainActionBar on newer clients and MainMenuBar on older ones.
+-- Top centre, above the zone name and error messages that the game shows lower down.
 local function defaultAnchor()
-    local bar = _G.MainActionBar or _G.MainMenuBar
-    if bar and bar.IsShown and bar:IsShown() then
-        return "BOTTOM", bar, "TOP", 0, 12
-    end
-    return "BOTTOM", UIParent, "BOTTOM", 0, 150
+    return "TOP", UIParent, "TOP", 0, -60
 end
 
 local function applyPosition()
@@ -43,14 +41,25 @@ local function savePosition()
 end
 
 local function showNext()
-    local message = table.remove(queue, 1)
-    if not message then
+    local entry = table.remove(queue, 1)
+    if not entry then
+        toast.action = nil
+        toast.actionButton:Hide()
         toast:Hide()
         return
     end
-    toast.text:SetText(message)
-    toast:SetHeight(math.max(44, toast.text:GetStringHeight() + 36))
-    toast.remaining = SHOW_SECONDS
+    toast.text:SetText(entry.message)
+    toast.action = entry.action
+    local height = toast.text:GetStringHeight() + 36
+    if entry.action then
+        toast.actionButton.label:SetText(entry.action.label)
+        toast.actionButton:Show()
+        height = height + 26
+    else
+        toast.actionButton:Hide()
+    end
+    toast:SetHeight(math.max(44, height))
+    toast.remaining = entry.action and ACTION_SECONDS or SHOW_SECONDS
     toast:SetAlpha(1)
     toast:Show()
 end
@@ -121,6 +130,30 @@ local function createToast()
 
     for _, side in ipairs({ "TOP", "BOTTOM", "LEFT", "RIGHT" }) do addGrabEdge(side) end
 
+    -- The action button (hidden on plain messages).
+    local action = CreateFrame("Button", nil, toast, "BackdropTemplate")
+    action:SetSize(110, 22)
+    action:SetPoint("BOTTOMRIGHT", -10, 10)
+    action:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = 1 })
+    action:SetBackdropColor(0.12, 0.10, 0.04, 1)
+    action:SetBackdropBorderColor(unpack(GOLD))
+    action.label = action:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    action.label:SetPoint("CENTER")
+    action.label:SetTextColor(unpack(GOLD))
+    local shine = action:CreateTexture(nil, "HIGHLIGHT")
+    shine:SetAllPoints()
+    shine:SetColorTexture(1, 0.82, 0.2, 0.15)
+    action:SetScript("OnEnter", function() toast.hovered = true end)
+    action:SetScript("OnLeave", function() toast.hovered = nil end)
+    action:SetScript("OnClick", function()
+        local run = toast.action and toast.action.run
+        toast.hovered = nil
+        showNext()
+        if run then run() end
+    end)
+    action:Hide()
+    toast.actionButton = action
+
     -- Count down while visible; pause while hovered or being moved, then fade.
     toast:SetScript("OnUpdate", function(self, elapsed)
         if self.hovered or self.moving then
@@ -141,15 +174,16 @@ end
 
 local MAX_WAITING = 3
 
--- Queues a message. Repeats of the message on screen or already waiting are
--- dropped, and only the newest few wait, so pop-ups cannot pile up.
-function FC:ShowToast(message)
+-- Queues a message, optionally with `action` = { label = "Show", run = function }.
+-- Repeats of the message on screen or already waiting are dropped, and only the
+-- newest few wait, so pop-ups cannot pile up.
+function FC:ShowToast(message, action)
     if not toast then createToast() end
     if toast:IsShown() and toast.text:GetText() == message then return end
     for _, waiting in ipairs(queue) do
-        if waiting == message then return end
+        if waiting.message == message then return end
     end
-    table.insert(queue, message)
+    table.insert(queue, { message = message, action = action })
     while #queue > MAX_WAITING do table.remove(queue, 1) end
     if not toast:IsShown() then showNext() end
 end

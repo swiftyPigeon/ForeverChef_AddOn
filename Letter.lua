@@ -6,22 +6,21 @@ local ADDON_NAME, FC = ...
 -- release.py bump warns when its version does not match the new one.
 -- The footnote (getting started, where to send data and report problems) stays the same.
 local LETTER = {
-    version = "0.8.0",
-    greeting = "Dear Cook,",
+    version = "0.9.0",
+    greeting = "Dear Chef,",
     paragraphs = {
-        "A few new things are in the pantry:",
-        "|cff4e1804Your finds can help everyone.|r Forever Chef already notes the recipe vendors, trainers, "
-            .. "drops and quest rewards you come across. Now |cff4e1804/fchef export|r shows a link to a short "
-            .. "form: copy the link into your browser, paste the export text, and that's it.",
-        "|cff4e1804Confirmed by two players.|r A find counts as confirmed once two different players have sent "
-            .. "it in; until then it shows as Suggested. Your export carries a random code, never your "
-            .. "character's name, so the addon can tell players apart.",
-        "|cff4e1804The first export is in.|r The Undercity cooking trainer and recipe vendor now have "
-            .. "confirmed map positions. Thank you to the first player who sent theirs!",
-        "|cff4e1804Tooltips tell you what you can cook.|r On an ingredient's tooltip, |cff154a1agreen|r "
-            .. "recipes are ones you know and have every ingredient for (bags or bank), |cff6a3000orange|r ones "
-            .. "you know but are missing something for, and |cff6e1208red|r ones you have not learned yet. "
-            .. "Visit your bank once so the addon knows what is in it.",
+        "Fresh from the kitchen:",
+        "|cff4e1804Recipes where you stand.|r The new |cff4e1804Location|r button above the recipe list shows "
+            .. "only the recipes you can learn where you are: the town or outpost you are in when it has any, "
+            .. "otherwise the whole zone. The list follows you as you travel.",
+        "|cff4e1804A nudge when you arrive.|r Walk into a town or zone with recipes you do not know yet and "
+            .. "have the skill for, and a small note says how many. Click |cff4e1804Show recipes|r to open them. "
+            .. "Each place tells you once per session; the |cff4e1804Pop-ups|r button turns these notes off.",
+        "|cff4e1804More recipes found.|r 19 recipes now have a confirmed place to learn them, among them the "
+            .. "six smoothies, Peace Tea and the Winter Veil treats. 22 recipes that were Unknown now show a "
+            .. "Suggested source, mostly drops for the new teas and high-level dishes.",
+        "|cff4e1804Fair to both sides.|r When the confirmed source belongs to the other faction, you now see "
+            .. "your own faction's suggested one instead of \"Alliance only\" or \"Horde only\".",
         "|cff4e1804This letter.|r It turns up once after each update. Type |cff4e1804/fchef news|r to read it again.",
     },
     signature = "Happy cooking,\n|cff4e1804swiftyPigeon|r",

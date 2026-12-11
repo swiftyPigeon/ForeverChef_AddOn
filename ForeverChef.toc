@@ -4,7 +4,7 @@
 ## Author: swiftyPigeon
 ## X-License: MIT
 ## X-Website: https://github.com/swiftyPigeon/ForeverChef_AddOn
-## Version: 0.8.0
+## Version: 0.9.0
 ## SavedVariables: ForeverChefDB
 ## SavedVariablesPerCharacter: ForeverChefCharDB
 ## IconTexture: Interface\AddOns\ForeverChef\media\ForeverChefIcon.blp
@@ -22,6 +22,7 @@ SourceRecorder.lua
 UI.lua
 Launcher.lua
 Toast.lua
+Location.lua
 Waypoints.lua
 MapPins.lua
 MinimapPins.lua

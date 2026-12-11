@@ -24,6 +24,11 @@ get there.
 - **Buff filter.** The *Buff* drop-down above the list narrows it to recipes
   whose food gives that buff (Strength, Stamina, Spell Damage, Fishing skill,
   mana, camp features, ...), with how many recipes give each one.
+- **Location.** The *Location* button next to it shows only the recipes you can
+  learn where you are: the town or outpost you stand in when it has any (for
+  example *Shadowprey Village*), otherwise the whole zone (*Desolace*). A place
+  counts when its vendor, trainer or quest giver is there by name or stands
+  nearby; drops count for their zone. The list follows you as you move.
 - **Recipe details.** Click a recipe for its ingredients (and how many you
   have in bags and bank), required skill, every vendor, trainer, quest giver or drop that
   teaches it, and the food's effect (health/mana and the Well Fed buff).
@@ -41,14 +46,19 @@ get there.
   through the Clamlette Surprise quest line, with requirements, costs and
   waypoint buttons. Trainers you visit are listed with the ranks they teach.
 - **Faction aware.** Sources your faction cannot use are hidden; a recipe only
-  the other faction can learn says so.
+  the other faction can learn says so. When the confirmed source is the other
+  faction's, your own faction's Suggested source is shown instead.
 - **Learns as you play.** Opening a recipe vendor or a Cooking trainer (every
   recipe it lists, even greyed out), looting a recipe, seeing a recipe as a
   quest reward, or talking to a vendor, trainer or quest giver records where it
   happened, which also turns Unknown recipes into confirmed ones. Recorded sources are shown first and can be shared
   with `/fchef export`.
-- **Pop-up messages** instead of chat spam: a small box above action bar 1
+- **Pop-up messages** instead of chat spam: a small box at the top centre of the screen
   (Shift+drag its gold border to move it).
+- **Recipes nearby.** Entering a town or zone with recipes you do not know yet
+  and have the Cooking skill for shows a pop-up with how many; its
+  **Show recipes** button opens the window with *Location* on. Each place
+  pops up once per session; `/fchef quiet` or the *Pop-ups* button turns it off.
 
 ## Commands
 
@@ -61,7 +71,7 @@ get there.
 | `/fchef export` | Copyable text of what you found in game that the addon does not confirm yet |
 | `/fchef quiet` | Turn the pop-up messages off or on |
 | `/fchef toast` | Show a sample pop-up so you can move it |
-| `/fchef toast reset` | Put the pop-up back above action bar 1 |
+| `/fchef toast reset` | Put the pop-up back at the top centre of the screen |
 | `/fchef debug` | Print diagnostic messages in chat |
 | `/fchef reset` | Erase recorded sources and NPC positions on this account |
 

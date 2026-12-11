@@ -99,8 +99,9 @@ local TABS = {
         rows = function()
             local rows = {}
             local filter = FC:BuffFilter()
+            local here = FC:LocationFilterOn() and FC:RecipesHere()
             for _, r in ipairs(FC:RecipeRows()) do
-                if not filter or r.buffs[filter] then
+                if (not filter or r.buffs[filter]) and (not here or here[r.id]) then
                     local status = r.known and "Known" or "Not known"
                     table.insert(rows, {
                         r.new and (r.name .. " |cff7fc8ff[New]|r") or r.name,
@@ -397,17 +398,29 @@ function FC:RefreshLists()
     end
     for i = #data + 1, #window.rows do window.rows[i]:Hide() end
     window.list.content:SetHeight(math.max(1, #data * ROW_HEIGHT))
-    window.emptyText:SetText(tab.empty)
+    local filter = self:BuffFilter()
+    local located, areaName = self:LocationFilterOn(), nil
+    if located then areaName = select(2, self:RecipesHere()) end
+    if located and areaName and areaName ~= "" then
+        window.emptyText:SetText(string.format("No Cooking recipes%s are learned in %s.", filter and " with this buff" or "", areaName))
+    elseif located then
+        window.emptyText:SetText("Your location is not known yet. Try again in a moment.")
+    else
+        window.emptyText:SetText(tab.empty)
+    end
     if #data == 0 then window.emptyText:Show() else window.emptyText:Hide() end
     window.quietButton.label:SetText(self.char.quiet and "Pop-ups: Off" or "Pop-ups: On")
-    local filter = self:BuffFilter()
     window.filterButton.label:SetText("Buff:  " .. (filter and filterLabel(filter) or "All recipes"))
     window.filterButton:SetBackdropBorderColor(unpack(filter and C.accent or C.border))
     local shown = 0
     for _, values in ipairs(data) do
         if not values.heading then shown = shown + 1 end
     end
-    window.filterCount:SetText(filter and string.format("%d of %d recipes", shown, total) or "")
+    window.locationButton.label:SetText(located and ("Location:  " .. (areaName ~= "" and areaName or "?")) or "Location:  Anywhere")
+    window.locationButton.active = located
+    window.locationButton:SetBackdropColor(unpack(located and { C.accent[1] * 0.28, C.accent[2] * 0.28, C.accent[3] * 0.28, 1 } or C.raised))
+    window.locationButton:SetBackdropBorderColor(unpack(located and C.accent or C.border))
+    window.filterCount:SetText((filter or located) and string.format("%d of %d recipes", shown, total) or "")
     window.clearWaypointsButton:SetAlpha(#self:Waypoints() > 0 and 1 or 0.45)
     self.listsDirty = nil
 end
@@ -480,8 +493,24 @@ local function createWindow()
     frame.filterButton.arrow:SetTexture("Interface\\Buttons\\Arrow-Down-Up")
     frame.filterButton.arrow:SetSize(12, 12)
     frame.filterButton.arrow:SetPoint("RIGHT", -8, -3)
+    -- Location: only recipes learned where you stand (town, else zone); follows you.
+    frame.locationButton = button(frame, "", 200, function() FC:ToggleLocationFilter() end)
+    frame.locationButton:SetPoint("LEFT", frame.filterButton, "RIGHT", 8, 0)
+    frame.locationButton.label:ClearAllPoints()
+    frame.locationButton.label:SetPoint("LEFT", 10, 0)
+    frame.locationButton.label:SetPoint("RIGHT", -8, 0)
+    frame.locationButton.label:SetJustifyH("LEFT")
+    frame.locationButton:HookScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        GameTooltip:AddLine("Recipes learned where you are", 1, 1, 1)
+        GameTooltip:AddLine("Shows the town or outpost you are in when it has recipes,", 0.7, 0.7, 0.7)
+        GameTooltip:AddLine("otherwise the whole zone. The list follows you as you move.", 0.7, 0.7, 0.7)
+        GameTooltip:AddLine("Click to turn it " .. (FC:LocationFilterOn() and "off." or "on."), 0.7, 0.7, 0.7)
+        GameTooltip:Show()
+    end)
+    frame.locationButton:HookScript("OnLeave", function() GameTooltip:Hide() end)
     frame.filterCount = label(frame, 10, C.muted)
-    frame.filterCount:SetPoint("LEFT", frame.filterButton, "RIGHT", 10, 0)
+    frame.filterCount:SetPoint("LEFT", frame.locationButton, "RIGHT", 10, 0)
 
     -- List
     local listBox = CreateFrame("Frame", nil, frame, "BackdropTemplate")

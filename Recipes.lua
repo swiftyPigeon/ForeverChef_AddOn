@@ -220,26 +220,25 @@ end
 local OPEN_TO_ALL = { Neutral = true, Both = true, [""] = true }
 
 -- Sources this character's faction can use: ones recorded in game first, then
--- the researched list, then (with neither) single-website suggestions. `other`
--- names the faction of a hidden source, so "Alliance only" can be shown when
--- nothing usable is left.
+-- the researched list, then (with none usable by this faction) single-website
+-- suggestions. `other` names the faction of a hidden source, so "Alliance only"
+-- can be shown when nothing usable is left.
 local function usableSources(recipeID)
-    local all = {}
-    for _, source in ipairs(FC:ObservedSources(recipeID)) do table.insert(all, source) end
-    for _, source in ipairs(FC.CookingSources and FC.CookingSources[recipeID] or {}) do table.insert(all, source) end
-    if #all == 0 then
-        for _, source in ipairs(FC.SuggestedSources and FC.SuggestedSources[recipeID] or {}) do table.insert(all, source) end
-    end
-    if #all == 0 then return nil end
     local faction = UnitFactionGroup and UnitFactionGroup("player")
     local usable, other = {}, nil
-    for _, source in ipairs(all) do
-        if OPEN_TO_ALL[source.faction] or source.faction == faction then
-            table.insert(usable, source)
-        else
-            other = source.faction
+    local function take(list)
+        for _, source in ipairs(list) do
+            if OPEN_TO_ALL[source.faction] or source.faction == faction then
+                table.insert(usable, source)
+            else
+                other = source.faction
+            end
         end
     end
+    take(FC:ObservedSources(recipeID))
+    take(FC.CookingSources and FC.CookingSources[recipeID] or {})
+    if #usable == 0 then take(FC.SuggestedSources and FC.SuggestedSources[recipeID] or {}) end
+    if #usable == 0 and not other then return nil end
     return usable, other
 end
 
@@ -257,6 +256,8 @@ local function zoneOf(place)
     local zone = text:match("([^,]+)$") or ""
     return (zone:gsub("^%s+", ""):gsub("%s+$", ""))
 end
+
+FC.ZoneOf = zoneOf
 
 -- The zone where this character can learn the recipe: one zone name,
 -- "Multiple Zones", or "" when no usable source has a zone.
@@ -604,9 +605,9 @@ function FC:RecipeDetail(recipeID)
             end
         end
     end
-    -- Nothing confirmed: show what a single website suggests (marked Suggested until
-    -- it is found in game), or Unknown.
-    if #detail.locations == 0 and not next(detail.hidden) then
+    -- Nothing confirmed for this faction: show what a single website suggests (marked
+    -- Suggested until it is found in game), or Unknown.
+    if #detail.locations == 0 then
         for _, source in ipairs(self.SuggestedSources and self.SuggestedSources[recipeID] or {}) do
             if OPEN_TO_ALL[source.faction] or source.faction == faction then
                 local x, y = parseXY(source.coords)
@@ -651,6 +652,15 @@ function FC:RecipeRows()
         end
     end
     return rows
+end
+
+-- Every recipe the window shows (one ID per same-name group).
+function FC:PrimaryRecipeIDs()
+    local ids = {}
+    for recipeID in pairs(recipes) do
+        if primary[recipeID] == recipeID then table.insert(ids, recipeID) end
+    end
+    return ids
 end
 
 -- Total Cooking recipes and how many this character knows.
