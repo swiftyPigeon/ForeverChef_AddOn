@@ -51,6 +51,13 @@ function FC.Round(value, places)
     return math.floor(value * mult + 0.5) / mult
 end
 
+-- Battlegrounds and arenas: stay out of the way there (issue #3, taint).
+function FC.InPvP()
+    if not IsInInstance then return false end
+    local _, kind = IsInInstance()
+    return kind == "pvp" or kind == "arena"
+end
+
 -- Kept when recorded data is erased: the export's player code and which letter was read.
 local KEEP = { "playerID", "letterSeen" }
 

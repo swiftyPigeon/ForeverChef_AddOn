@@ -6,22 +6,22 @@ local ADDON_NAME, FC = ...
 -- release.py bump warns when its version does not match the new one.
 -- The footnote (getting started, where to send data and report problems) stays the same.
 local LETTER = {
-    version = "0.9.0",
+    version = "0.9.1",
     greeting = "Dear Chef,",
     paragraphs = {
-        "Fresh from the kitchen:",
-        "|cff4e1804Recipes where you stand.|r The new |cff4e1804Location|r button above the recipe list shows "
-            .. "only the recipes you can learn where you are: the town or outpost you are in when it has any, "
-            .. "otherwise the whole zone. The list follows you as you travel.",
-        "|cff4e1804A nudge when you arrive.|r Walk into a town or zone with recipes you do not know yet and "
-            .. "have the skill for, and a small note says how many. Click |cff4e1804Show recipes|r to open them. "
-            .. "Each place tells you once per session; the |cff4e1804Pop-ups|r button turns these notes off.",
-        "|cff4e1804More recipes found.|r 19 recipes now have a confirmed place to learn them, among them the "
-            .. "six smoothies, Peace Tea and the Winter Veil treats. 22 recipes that were Unknown now show a "
-            .. "Suggested source, mostly drops for the new teas and high-level dishes.",
-        "|cff4e1804Fair to both sides.|r When the confirmed source belongs to the other faction, you now see "
-            .. "your own faction's suggested one instead of \"Alliance only\" or \"Horde only\".",
-        "|cff4e1804This letter.|r It turns up once after each update. Type |cff4e1804/fchef news|r to read it again.",
+        "A small batch, cooked with help from players:",
+        "|cff4e1804Know what you can eat.|r The recipe list has a new |cff4e1804Level|r column: the level "
+            .. "you need to eat each dish, in red while it is above yours. Recipe details say it too. "
+            .. "Click the heading to sort by it. Thank you, |cff4e1804Arddy24|r, for the idea!",
+        "|cff4e1804No more errors in battlegrounds.|r Forever Chef could set off a flood of Lua errors in "
+            .. "your first battleground after logging in. That is fixed, and the addon now stays quiet in "
+            .. "battlegrounds and arenas. Thank you, |cff4e1804opencdave|r, for tracking down the cause "
+            .. "and sending the fix!",
+        "|cff4e1804More places on the map.|r Two exports from |cff4e1804Dastille|r confirmed 22 trainer and "
+            .. "vendor positions and added 9 new ones. Spider Sausage is now confirmed at Eunice Burch, Ronald "
+            .. "Burch sells both sagefish recipes, and Savory Stag Sliders has its first lead. Thank you, Dastille!",
+        "|cff4e1804Up to date with the game.|r Food effects match the current patch (food now heals more), "
+            .. "and Skywall Souffle and Pincer Bites show their new ingredients.",
     },
     signature = "Happy cooking,\n|cff4e1804swiftyPigeon|r",
 }

@@ -147,6 +147,11 @@ FC:OnInit(function()
         elapsed = elapsed + delta
         if elapsed < UPDATE_SECONDS then return end
         elapsed = 0
+        if FC.InPvP() then
+            -- Hide pins left from before zoning in, without the refresh (issue #3).
+            for _, pin in ipairs(pins) do pin:Hide() end
+            return
+        end
         if #FC:Waypoints() == 0 and not (pins[1] and pins[1]:IsShown()) then return end
         local ok, err = pcall(FC.RefreshMinimapPins, FC)
         if not ok then FC:Debug("Minimap pins: " .. tostring(err)) end

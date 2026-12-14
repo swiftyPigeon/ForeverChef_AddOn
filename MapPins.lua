@@ -64,7 +64,7 @@ function FC:RefreshMapPins()
     if not frame or not self.char then return end
     local canvas = frame:GetCanvas()
     local shown = 0
-    if canvas and frame:IsShown() then
+    if canvas and frame:IsShown() and not FC.InPvP() then
         local mapID = frame:GetMapID()
         local width, height = canvas:GetWidth(), canvas:GetHeight()
         local container = frame.ScrollContainer

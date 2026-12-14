@@ -90,24 +90,29 @@ end
 -- Columns are { title, width, justify, group = true }; clicking a header sorts by
 -- it, and a `group` column also gathers rows under collapsible headings.
 -- Rows hold display text in [1..n], raw sort values in `sort`, group keys in `group`.
+local MAX_COLUMNS = 5
 local TABS = {
     {
         id = "RECIPES", title = "Recipes",
-        columns = { { "Cooking recipe", 215 }, { "Status", 90, nil, group = true }, { "Learn from", 105, nil, group = true },
-            { "Zone", 150, nil, group = true } },
+        -- Level: the level needed to eat the food (issue #4), red while above yours.
+        columns = { { "Cooking recipe", 190 }, { "Level", 45, "CENTER" }, { "Status", 85, nil, group = true },
+            { "Learn from", 100, nil, group = true }, { "Zone", 140, nil, group = true } },
         empty = "No Cooking recipes found.",
         rows = function()
             local rows = {}
             local filter = FC:BuffFilter()
             local here = FC:LocationFilterOn() and FC:RecipesHere()
+            local playerLevel = UnitLevel and UnitLevel("player") or 0
             for _, r in ipairs(FC:RecipeRows()) do
                 if (not filter or r.buffs[filter]) and (not here or here[r.id]) then
                     local status = r.known and "Known" or "Not known"
+                    local level = r.level and tostring(r.level) or ""
+                    if r.level and r.level > playerLevel then level = "|cffed4540" .. level .. "|r" end
                     table.insert(rows, {
-                        r.new and (r.name .. " |cff7fc8ff[New]|r") or r.name,
+                        r.new and (r.name .. " |cff7fc8ff[New]|r") or r.name, level,
                         r.known and "|cff40d15cKnown|r" or "|cffed4540Not known|r", r.learnFrom, r.zone,
-                        sort = { r.name, status, r.learnFrom, r.zone },
-                        group = { nil, status, r.category, r.zone },
+                        sort = { r.name, r.level or 0, status, r.learnFrom, r.zone },
+                        group = { nil, nil, status, r.category, r.zone },
                         known = r.known, recipeID = r.id,
                     })
                 end
@@ -222,7 +227,7 @@ local function getRow(index)
     row.stripe:SetAllPoints()
     row.stripe:SetColorTexture(1, 1, 1, index % 2 == 0 and 0.025 or 0)
     row.cells = {}
-    for i = 1, 4 do row.cells[i] = label(row, 11, i == 1 and C.text or C.muted) end
+    for i = 1, MAX_COLUMNS do row.cells[i] = label(row, 11, i == 1 and C.text or C.muted) end
     row.highlight = row:CreateTexture(nil, "HIGHLIGHT")
     row.highlight:SetAllPoints()
     row.highlight:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 0.12)
@@ -524,7 +529,7 @@ local function createWindow()
     frame.headerCells = {}
     frame.headerButtons = {}
     frame.sortState, frame.collapsed = {}, {}
-    for i = 1, 4 do
+    for i = 1, MAX_COLUMNS do
         frame.headerCells[i] = label(headerRow, 9, C.muted)
         -- Headers stack: a new column is added inside the current grouping;
         -- clicking an active one reverses it, a third click removes just that level.

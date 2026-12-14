@@ -224,6 +224,7 @@ end
 -- Loot --------------------------------------------------------------------------
 
 local function rememberUnit(unit)
+    if FC.InPvP() then return end
     local guid = UnitGUID and UnitGUID(unit)
     local name = UnitName and UnitName(unit)
     if not guid or not name or isSecret(guid) or isSecret(name) or nameByGUID[guid] then return end

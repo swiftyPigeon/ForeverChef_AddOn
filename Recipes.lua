@@ -47,7 +47,7 @@ local function rebuildIndex()
         local reagents = {}
         for i = 1, #data.reagents - 1, 2 do reagents[data.reagents[i]] = data.reagents[i + 1] end
         recipes[recipeID] = { name = data.name, reagents = reagents, items = data.items, auto = data.auto,
-            creates = data.creates, effect = data.effect }
+            creates = data.creates, effect = data.effect, level = data.creates and (data.level or 1) }
     end
     for recipeID, scanned in pairs(FC.db.recipes) do
         local recipe = recipes[recipeID] or { name = scanned.name, reagents = {} }
@@ -427,9 +427,11 @@ end
 
 local function onItemTooltip(tooltip, data)
     if tooltip ~= GameTooltip and tooltip ~= ItemRefTooltip then return end
-    local ok, added = pcall(addTooltipLines, tooltip, itemIDFromTooltip(tooltip, data))
-    if not ok then FC:Debug("Tooltip: " .. tostring(added)) end
-    if ok and added then tooltip:Show() end
+    if FC.InPvP() then return end
+    -- No tooltip:Show() here: Blizzard shows the tooltip after this post-call, and
+    -- calling it from addon code taints GameTooltip (issue #3).
+    local ok, err = pcall(addTooltipLines, tooltip, itemIDFromTooltip(tooltip, data))
+    if not ok then FC:Debug("Tooltip: " .. tostring(err)) end
 end
 
 -- Recipes tab ------------------------------------------------------------------
@@ -549,7 +551,7 @@ function FC:RecipeDetail(recipeID)
     local detail = {
         id = recipeID, name = spellName(recipeID, recipe.name), known = self:IsRecipeKnown(recipeID),
         skill = self.CookingSkill and self.CookingSkill[recipeID], reagents = {}, locations = {}, hidden = {},
-        effect = self:FoodEffect(recipeID),
+        effect = self:FoodEffect(recipeID), level = recipe.level,
         gameText = recipe.source and tostring(recipe.source):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|n", "\n"),
     }
     for itemID, count in pairs(recipe.reagents) do table.insert(detail.reagents, { itemID = itemID, count = count }) end
@@ -644,7 +646,7 @@ function FC:RecipeRows()
             end
             table.insert(rows, {
                 id = recipeID, name = spellName(recipeID, recipe.name), known = known, new = new,
-                buffs = self:RecipeBuffs(recipeID),
+                level = recipe.level, buffs = self:RecipeBuffs(recipeID),
                 learnFrom = known and "" or self:RecipeSourceShort(recipeID, true),
                 category = known and "Known" or self:RecipeSourceShort(recipeID, true),
                 zone = known and "" or self:RecipeZone(recipeID),

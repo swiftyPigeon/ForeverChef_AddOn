@@ -14,8 +14,9 @@ get there.
   All 132 Cooking recipes are built in, so this works right away, even on
   characters without Cooking.
 - **Recipe window** (the Forever Chef minimap button, the AddOns menu, or `/fchef`):
-  every Cooking recipe, whether you know it, how it is learned, and the zone
-  to learn it in ("Multiple Zones" when there is more than one). Click a
+  every Cooking recipe, the level needed to eat it (red while above yours),
+  whether you know it, how it is learned, and the zone to learn it in
+  ("Multiple Zones" when there is more than one). Click a
   column header to sort; *Status*, *Learn from* and *Zone* also group the list.
   Headers stack: click *Status* then *Zone* to see zones inside each status
   group. Click an active header again to reverse it, a third time to remove it.

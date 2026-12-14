@@ -185,6 +185,12 @@ local function render(detail)
         line:SetText(detail.effect)
         y = placeText(line, y, 4)
     end
+    if detail.level and detail.level > 1 then
+        local playerLevel = UnitLevel and UnitLevel("player") or 0
+        local line = takeText(11, detail.level > playerLevel and { 0.93, 0.27, 0.25 } or C.muted)
+        line:SetText(string.format("Requires level %d to eat.", detail.level))
+        y = placeText(line, y + 2, 4)
+    end
     if detail.gameText and detail.gameText ~= "" then
         y = heading("IN-GAME SOURCE TEXT", y)
         local line = takeText(10, C.text)
